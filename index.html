@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irish Hub - AI Scripts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0a0e27; font-family: 'Rajdhani', sans-serif; color: #fff; overflow-x: hidden; min-height: 100vh; }
+        .bg-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(ellipse at 20% 50%, rgba(0, 200, 0, 0.15) 0%, transparent 50%), radial-gradient(ellipse at 80% 50%, rgba(0, 100, 255, 0.1) 0%, transparent 50%), radial-gradient(ellipse at 50% 100%, rgba(255, 0, 200, 0.08) 0%, transparent 50%); }
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .particle { position: absolute; width: 4px; height: 4px; background: #00c800; border-radius: 50%; opacity: 0.6; animation: float 15s infinite; box-shadow: 0 0 10px #00c800, 0 0 20px #00c800; }
+        @keyframes float { 0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.6; } 90% { opacity: 0.6; } 100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; } }
+        .header { padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; background: rgba(12, 16, 35, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 200, 0, 0.3); position: sticky; top: 0; z-index: 100; }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900; background: linear-gradient(135deg, #00c800, #fff, #00c800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 0 30px rgba(0, 200, 0, 0.5); letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: #fff; text-decoration: none; font-weight: 500; font-size: 16px; transition: all 0.3s; position: relative; }
+        .nav-links a:hover { color: #00c800; text-shadow: 0 0 10px rgba(0, 200, 0, 0.8); }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #00c800, #fff); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .hero { text-align: center; padding: 100px 20px; position: relative; }
+        .hero h1 { font-family: 'Orbitron', sans-serif; font-size: 64px; font-weight: 900; margin-bottom: 20px; background: linear-gradient(135deg, #00c800 0%, #fff 50%, #00ff88 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: glow 3s ease-in-out infinite alternate; }
+        @keyframes glow { from { filter: drop-shadow(0 0 20px rgba(0, 200, 0, 0.5)); } to { filter: drop-shadow(0 0 40px rgba(0, 200, 0, 0.8)); } }
+        .hero p { font-size: 22px; color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
+        .cta-btn { display: inline-block; padding: 15px 40px; background: linear-gradient(135deg, #00c800, #008800); color: #fff; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 18px; border-radius: 50px; border: 2px solid rgba(0, 200, 0, 0.5); transition: all 0.3s; box-shadow: 0 0 20px rgba(0, 200, 0, 0.3); cursor: pointer; }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(0, 200, 0, 0.6); border-color: #00ff00; }
+        .scripts-section { padding: 60px 40px; max-width: 1400px; margin: 0 auto; }
+        .section-title { font-family: 'Orbitron', sans-serif; font-size: 36px; text-align: center; margin-bottom: 50px; color: #fff; text-shadow: 0 0 20px rgba(0, 200, 0, 0.5); }
+        .scripts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .script-card { background: rgba(20, 25, 50, 0.6); border: 1px solid rgba(0, 200, 0, 0.2); border-radius: 15px; padding: 30px; transition: all 0.3s; position: relative; overflow: hidden; }
+        .script-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(0, 200, 0, 0.1), transparent); transition: left 0.5s; }
+        .script-card:hover::before { left: 100%; }
+        .script-card:hover { transform: translateY(-5px); border-color: rgba(0, 200, 0, 0.6); box-shadow: 0 10px 40px rgba(0, 200, 0, 0.2); }
+        .script-icon { width: 60px; height: 60px; background: linear-gradient(135deg, #00c800, #004400); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px; box-shadow: 0 0 20px rgba(0, 200, 0, 0.3); }
+        .script-card h3 { font-family: 'Orbitron', sans-serif; font-size: 22px; margin-bottom: 10px; color: #00ff88; }
+        .script-card p { color: rgba(255, 255, 255, 0.6); line-height: 1.6; margin-bottom: 20px; }
+        .script-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .tag { padding: 5px 15px; background: rgba(0, 200, 0, 0.15); border: 1px solid rgba(0, 200, 0, 0.3); border-radius: 20px; font-size: 12px; color: #00ff88; font-weight: 600; }
+        .copy-btn { width: 100%; padding: 12px; background: rgba(0, 200, 0, 0.2); border: 1px solid rgba(0, 200, 0, 0.4); color: #00ff88; border-radius: 8px; cursor: pointer; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 16px; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .copy-btn:hover { background: rgba(0, 200, 0, 0.4); box-shadow: 0 0 20px rgba(0, 200, 0, 0.3); }
+        .copy-btn.copied { background: rgba(0, 200, 0, 0.6); color: #fff; }
+        .code-preview { background: rgba(10, 14, 39, 0.9); border: 1px solid rgba(0, 200, 0, 0.2); border-radius: 10px; padding: 15px; margin-top: 15px; font-family: 'Courier New', monospace; font-size: 11px; color: #00ff88; overflow-x: auto; max-height: 120px; overflow-y: auto; word-break: break-all; }
+        .footer { text-align: center; padding: 40px; background: rgba(12, 16, 35, 0.9); border-top: 1px solid rgba(0, 200, 0, 0.2); margin-top: 60px; }
+        .footer p { color: rgba(255, 255, 255, 0.5); font-size: 14px; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(0, 200, 0, 0.15); border: 1px solid rgba(0, 200, 0, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #00ff88; text-decoration: none; transition: all 0.3s; }
+        .social-links a:hover { background: rgba(0, 200, 0, 0.4); box-shadow: 0 0 20px rgba(0, 200, 0, 0.4); transform: translateY(-3px); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0e27; }
+        ::-webkit-scrollbar-thumb { background: #00c800; border-radius: 4px; }
+        @media (max-width: 768px) { .hero h1 { font-size: 36px; } .nav-links { display: none; } .scripts-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <header class="header">
+        <div class="logo">IRISH HUB</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#scripts">Scripts</a></li>
+            <li><a href="#discord">Discord</a></li>
+        </ul>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>AI SCRIPTS HUB</h1>
+        <p>Premium Roblox scripts powered by AI. Speed, Desync, Lag & more — all in one place.</p>
+        <a href="#scripts" class="cta-btn">EXPLORE SCRIPTS →</a>
+    </section>
+
+    <section class="scripts-section" id="scripts">
+        <h2 class="section-title">🔥 FEATURED SCRIPTS</h2>
+        <div class="scripts-grid">
+            
+            <div class="script-card">
+                <div class="script-icon">⚡</div>
+                <h3>Speed Lag</h3>
+                <p>Advanced speed & lag control with bypass. Works on most games with anti-cheat.</p>
+                <div class="script-tags">
+                    <span class="tag">Speed</span>
+                    <span class="tag">Lag</span>
+                    <span class="tag">Bypass</span>
+                </div>
+                <div class="code-preview">loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/9035f6d9be2b8bd69218d455eee0696c.lua"))()</div>
+                <button class="copy-btn" onclick="copyScript(this, 'speedlag')">📋 COPY SCRIPT</button>
+            </div>
+
+            <div class="script-card">
+                <div class="script-icon">🌀</div>
+                <h3>Mark Hub Remake</h3>
+                <p>Remake of the popular Mark Hub by Joo. Feature-rich and stable.</p>
+                <div class="script-tags">
+                    <span class="tag">Hub</span>
+                    <span class="tag">Multi-Tool</span>
+                    <span class="tag">Stable</span>
+                </div>
+                <div class="code-preview">loadstring(game:HttpGet("https://pastefy.app/3Kmlhnv7/raw"))()</div>
+                <button class="copy-btn" onclick="copyScript(this, 'markhub')">📋 COPY SCRIPT</button>
+            </div>
+
+            <div class="script-card">
+                <div class="script-icon">🎯</div>
+                <h3>OG Luck Block</h3>
+                <p>Original Luck Block script with hidden mutation bar. Clean and optimized.</p>
+                <div class="script-tags">
+                    <span class="tag">Luck</span>
+                    <span class="tag">Block</span>
+                    <span class="tag">OG</span>
+                </div>
+                <div class="code-preview">getgenv().HIDEMUTATIONBAR = true<br>loadstring(game:HttpGet("https://raw.githubusercontent.com/platinww/CrustyMain/refs/heads/main/Steal-A-Brainrot/OGBlock.lua"))()</div>
+                <button class="copy-btn" onclick="copyScript(this, 'ogblock')">📋 COPY SCRIPT</button>
+            </div>
+
+            <div class="script-card">
+                <div class="script-icon">🛡️</div>
+                <h3>PC Script</h3>
+                <p>Premium PC script with advanced features and regular updates.</p>
+                <div class="script-tags">
+                    <span class="tag">PC</span>
+                    <span class="tag">Premium</span>
+                    <span class="tag">Updated</span>
+                </div>
+                <div class="code-preview">loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/6d9bc443e21832fd512f849f29132c01.lua"))()</div>
+                <button class="copy-btn" onclick="copyScript(this, 'pcscript')">📋 COPY SCRIPT</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Made with 💚 by Irish Hub Team | Powered by Kimi AI</p>
+        <div class="social-links">
+            <a href="https://discord.gg/irsh" target="_blank">💬</a>
+            <a href="#" target="_blank">📺</a>
+            <a href="#" target="_blank">🐦</a>
+        </div>
+        <p style="margin-top: 20px; font-size: 12px;">discord.gg/irsh</p>
+    </footer>
+
+    <script>
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Copy Script Function
+        function copyScript(btn, type) {
+            const scripts = {
+                'speedlag': 'loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/9035f6d9be2b8bd69218d455eee0696c.lua"))()',
+                'markhub': 'loadstring(game:HttpGet("https://pastefy.app/3Kmlhnv7/raw"))()',
+                'ogblock': 'getgenv().HIDEMUTATIONBAR = true\nloadstring(game:HttpGet("https://raw.githubusercontent.com/platinww/CrustyMain/refs/heads/main/Steal-A-Brainrot/OGBlock.lua"))()',
+                'pcscript': 'loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/6d9bc443e21832fd512f849f29132c01.lua"))()'
+            };
+            
+            navigator.clipboard.writeText(scripts[type] || '').then(() => {
+                btn.textContent = '✅ COPIED!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 COPY SCRIPT';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
